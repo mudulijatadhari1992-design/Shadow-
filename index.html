@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTOCOL_RAKSHABANDHAN_V4.0</title>
+    <style>
+        :root {
+            --neon-green: #0f0;
+            --neon-blue: #00e5ff;
+            --neon-pink: #ff00ff;
+            --neon-red: #ff3e3e;
+            --neon-yellow: #f1c40f;
+            --neon-gold: #ffd700;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        #terminal {
+            width: 100%;
+            max-width: 850px;
+            white-space: pre-wrap;
+            z-index: 1;
+            font-size: 14px;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        .yellow { color: var(--neon-yellow); text-shadow: 0 0 5px var(--neon-yellow); }
+        .cyan { color: var(--neon-blue); text-shadow: 0 0 5px var(--neon-blue); }
+        .pink { color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); }
+        .red { color: var(--neon-red); text-shadow: 0 0 5px var(--neon-red); }
+        .gold { color: var(--neon-gold); text-shadow: 0 0 8px var(--neon-gold); }
+        .green { color: var(--neon-green); }
+
+        #rain-container {
+            width: 100%;
+            max-width: 850px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .reveal-box {
+            border: 4px double var(--neon-gold);
+            padding: 40px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            max-width: 90%;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255, 215, 0, 0.1); }
+            to { box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+        }
+
+        #startBtn {
+            background: transparent;
+            color: var(--neon-gold);
+            border: 2px solid var(--neon-gold);
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 100px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        #startBtn:hover {
+            background: var(--neon-gold);
+            color: #000;
+            box-shadow: 0 0 50px var(--neon-gold);
+        }
+
+        .achievement {
+            border: 1px solid var(--neon-gold);
+            padding: 10px;
+            margin: 20px 0;
+            background: rgba(255, 215, 0, 0.1);
+            display: inline-block;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="terminal"></div>
+<div id="rain-container"></div>
+<div id="reveal" class="reveal-box"></div>
+<button id="startBtn">ACCESS BROTHER_FILES</button>
+
+<script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const terminal = document.getElementById('terminal');
+    const rainContainer = document.getElementById('rain-container');
+    const reveal = document.getElementById('reveal');
+    const startBtn = document.getElementById('startBtn');
+
+    // Matrix Background
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+    const characters = "BROTHERPROTECTORDNA777";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ffd700";
+        ctx.font = fontSize + "px monospace";
+        for (let i = 0; i < drops.length; i++) {
+            const text = characters.charAt(Math.floor(Math.random() * characters.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(drawMatrix, 35);
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typePrint(text, color = "", delay = 30) {
+        const div = document.createElement('div');
+        if (color) div.className = color;
+        terminal.appendChild(div);
+        for (let char of text) {
+            div.textContent += char;
+            await sleep(delay);
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    }
+
+    async function animeLoading() {
+        const frames = ["(ง'̀-'́)ง", "ᕦ(ò_ó)ᕤ", "ᕙ(  -  )ᕗ", "p(^_^)q"];
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = "yellow";
+        terminal.appendChild(loadingDiv);
+        
+        for (let i = 0; i < 4; i++) {
+            for (let f of frames) {
+                loadingDiv.textContent = `[PROCESS] SCANNING PROTECTOR PROFILE: ${f} `;
+                await sleep(250);
+            }
+        }
+        loadingDiv.innerHTML = "[PROCESS] SCAN COMPLETE: <span class='gold'>ELDER BROTHER - THE SHIELD DETECTED ✅</span><br>";
+    }
+
+    async function cosmicMotivationRain() {
+        const quotes = ["UNBREAKABLE BOND", "SHIELD OF FAITH", "GUIDING STAR", "LEGENDARY BROTHER", "CORE SUPPORT", "ETERNAL PROTECTOR"];
+        const elements = ["🛡️", "🔥", "☸️", "🧠", "🌌", "🧬", "👊", "🏵️", "⚔️", "💎"];
+        
+        for (let i = 0; i < 80; i++) {
+            const col = Array.from({length: 4}, () => elements[Math.floor(Math.random() * elements.length)]).join(" ");
+            const text = quotes[Math.floor(Math.random() * quotes.length)];
+            const div = document.createElement('div');
+            div.style.paddingLeft = Math.random() * 50 + "px";
+            div.innerHTML = `<span class="gold">${col}</span> &nbsp; <span class="cyan">${text}</span> &nbsp; <span class="gold">${col}</span>`;
+            rainContainer.appendChild(div);
+            window.scrollTo(0, document.body.scrollHeight);
+            await sleep(50);
+        }
+    }
+
+    async function bigReveal() {
+        terminal.style.display = "none";
+        rainContainer.style.display = "none";
+        reveal.style.display = 'block';
+        
+        reveal.innerHTML = `
+            <h2 class="red">>>> PROTOCOL: RAKSHA_BANDHAN_INITIATED <<<</h2>
+            <h1 class="gold" style="font-size: 2.5rem;">✨ HAPPY RAKSHA BANDHAN, BROTHER! ✨</h1>
+            <p style="font-size: 1.3rem;">To my respected Elder Brother,<br>
+            You are the <b class="cyan">'ULTIMATE GUARDIAN'</b> of my universe! 🛡️✨</p>
+            <hr style="border: 1px solid var(--neon-gold); opacity: 0.3;">
+            <p class="pink" style="font-size: 1.1rem; line-height: 1.8;">
+                "Your wisdom is my source code, and your support is my firewall.<br>
+                Thank you for being the strongest link in my life's chain!"
+            </p>
+            <div class="achievement">
+                <span class="yellow">🏆 HONOR UNLOCKED:</span> 
+                <span class="green">The World's Best Elder Brother</span>
+            </div>
+            <h3 class="cyan" style="margin-top: 30px;">🛡️ PROTECT | 🔭 INSPIRE | 🧠 GUIDE</h3>
+        `;
+    }
+
+    startBtn.addEventListener('click', async () => {
+        startBtn.style.display = 'none';
+        
+        await typePrint(">>> INITIALIZING SIBLING_CORE.EXE...", "cyan", 30);
+        await typePrint(">>> SCANNING CHRONICLES OF PROTECTION...", "cyan", 30);
+        await sleep(500);
+        await typePrint(">>> SUBJECT IDENTIFIED: MY HERO & ELDER BROTHER.", "gold", 50);
+        
+        await typePrint("\n[!] DETECTING MAXIMUM RELIABILITY & STRENGTH LEVELS...", "yellow", 40);
+        await animeLoading();
+        
+        await typePrint("\n>>> ACCESSING EMOTIONAL DATABASE...", "pink", 40);
+        await sleep(500);
+        
+        await cosmicMotivationRain();
+        
+        await sleep(800);
+        await bigReveal();
+        
+        const finalSection = document.createElement('div');
+        finalSection.style.textAlign = "center";
+        finalSection.style.marginTop = "30px";
+        document.body.appendChild(finalSection);
+        
+        const endMessages = [
+            ">>> RUNNING LOYALTY CHECK...",
+            "STATUS: 100% SECURE & PERMANENT BOND 🔒",
+            "MESSAGE: YOU MEAN THE WORLD TO ME, BRO! 🌎",
+            "FINAL NOTE: HAPPY RAKSHA BANDHAN TO THE BEST! 🚀"
+        ];
+
+        for (let m of endMessages) {
+            const p = document.createElement('p');
+            p.className = "cyan";
+            p.style.fontSize = "1.1rem";
+            p.textContent = m;
+            finalSection.appendChild(p);
+            await sleep(1200);
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // Rakhi Emoji Rain
+        setInterval(() => {
+            const emoji = document.createElement('div');
+            emoji.style.position = 'fixed';
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.top = '-50px';
+            emoji.style.fontSize = '2rem';
+            emoji.textContent = '🏵️';
+            emoji.style.transition = 'transform 3s linear';
+            document.body.appendChild(emoji);
+            setTimeout(() => {
+                emoji.style.transform = `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
+            }, 100);
+            setTimeout(() => emoji.remove(), 4000);
+        }, 300);
+    });
+</script>
+
+</body>
+</html>
